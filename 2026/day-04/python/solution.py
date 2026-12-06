@@ -41,7 +41,7 @@ def count_instructions(barcode: list[str]):
     return len(barcode)
 
 
-def part1(barcodes):
+def process_barcodes(barcodes):
     return sum([count_instructions(barcode) for barcode in barcodes])
 
 
@@ -49,4 +49,7 @@ if __name__ == "__main__":
     filename = sys.argv[1]
     barcodes = load_input(filename)
 
-    print("Part 1:", part1(barcodes))
+    print("Part 1:", process_barcodes(barcodes))
+
+    long_barcode = [b for barcode in barcodes for b in barcode]
+    print("Part 2:", process_barcodes([long_barcode]))
